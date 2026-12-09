@@ -4,19 +4,26 @@ import {
   decreaseQuantity,
   increaseQuantity,
   removeItem,
-  selectCartCount,
   selectCartItems,
-  selectCartTotal,
 } from './CartSlice.jsx'
-import { formatPrice } from './catalog.js'
-import { CartIcon } from './NavBar.jsx'
+import { formatPrice } from './formatPrice.js'
+import { CartIcon } from './Icons.jsx'
 
 export default function CartItem() {
   const [checkoutMessage, setCheckoutMessage] = useState('')
   const items = useSelector(selectCartItems)
-  const count = useSelector(selectCartCount)
-  const total = useSelector(selectCartTotal)
+  const count = items.reduce((sum, item) => sum + item.quantity, 0)
+  const total = items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0)
   const dispatch = useDispatch()
+
+  function handleDecrement(item) {
+    if (item.quantity <= 1) {
+      dispatch(removeItem(item.id))
+      return
+    }
+
+    dispatch(decreaseQuantity(item.id))
+  }
 
   return (
     <div className="shell page cart-page">
@@ -29,17 +36,17 @@ export default function CartItem() {
           <ul className="cart-items">
             {items.map((item) => (
               <li className="cart-row" key={item.id}>
-                <img src={item.image} alt={item.name} width="112" height="112" />
+                <img className="cart-item-image" src={item.image} alt={item.name} width="112" height="112" />
                 <div className="cart-plant">
-                  <h2>{item.name}</h2>
-                  <p>{formatPrice(item.priceCents)} each</p>
-                  <button className="delete-button" type="button" aria-label={`Delete ${item.name}`} onClick={() => dispatch(removeItem(item.id))}>
+                  <h2 className="cart-item-name">{item.name}</h2>
+                  <p className="cart-item-price">{formatPrice(item.priceCents)} each</p>
+                  <button className="cart-item-delete" type="button" aria-label={`Delete ${item.name}`} onClick={() => dispatch(removeItem(item.id))}>
                     Delete
                   </button>
                 </div>
                 <div className="cart-controls">
                   <div className="quantity" role="group" aria-label={`${item.name} quantity`}>
-                    <button type="button" aria-label={`Decrease ${item.name} quantity`} onClick={() => dispatch(decreaseQuantity(item.id))}>−</button>
+                    <button type="button" aria-label={`Decrease ${item.name} quantity`} onClick={() => handleDecrement(item)}>−</button>
                     <output aria-label="Quantity">{item.quantity}</output>
                     <button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => dispatch(increaseQuantity(item.id))}>+</button>
                   </div>

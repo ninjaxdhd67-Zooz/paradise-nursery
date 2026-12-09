@@ -25,6 +25,6 @@ Open the local address shown by Vite. Run `npm run build` to create the producti
 | 6 | [ProductList.jsx](src/ProductList.jsx) | Categories, listings, and Add to Cart |
 | 7 | [CartItem.jsx](src/CartItem.jsx) | Quantities, totals, deletion, and checkout placeholder |
 
-The shared [navigation](src/NavBar.jsx) links Home, Plants, and Cart. Its cart badge sums quantities across line items. Quantity changes and deletion update the badge and totals immediately. Decreasing one unit to zero removes the item and re-enables Add to Cart for that plant. The cart lives in memory for the current page session. Checkout displays a Coming Soon message.
+The shared [navigation](src/ProductList.jsx) links Home, Plants, and Cart. Its cart badge sums quantities across line items. Quantity changes and deletion update the badge and totals immediately. Decreasing one unit to zero removes the item and re-enables Add to Cart for that plant. The cart lives in memory for the current page session. Checkout displays a Coming Soon message.
 
 The bundled nursery and product photos are generated illustrations of the catalog.

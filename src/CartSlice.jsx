@@ -1,4 +1,4 @@
-import { createSelector, createSlice } from '@reduxjs/toolkit'
+import { createSlice } from '@reduxjs/toolkit'
 
 const cartSlice = createSlice({
   name: 'cart',
@@ -29,10 +29,4 @@ const cartSlice = createSlice({
 
 export const { addItem, increaseQuantity, decreaseQuantity, removeItem } = cartSlice.actions
 export const selectCartItems = (state) => state.cart.items
-export const selectCartCount = createSelector([selectCartItems], (items) =>
-  items.reduce((count, item) => count + item.quantity, 0),
-)
-export const selectCartTotal = createSelector([selectCartItems], (items) =>
-  items.reduce((total, item) => total + item.priceCents * item.quantity, 0),
-)
 export default cartSlice.reducer

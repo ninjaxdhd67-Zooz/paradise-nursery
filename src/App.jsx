@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import AboutUs from './AboutUs.jsx'
 import CartItem from './CartItem.jsx'
-import NavBar, { LeafIcon } from './NavBar.jsx'
-import ProductList from './ProductList.jsx'
+import { LeafIcon } from './Icons.jsx'
+import ProductList, { NavBar } from './ProductList.jsx'
 import './App.css'
 
 const pagesByHash = new Map([
@@ -40,7 +40,7 @@ export default function App() {
           <>
             <section className="hero" aria-labelledby="home-title">
               <div className="shell hero-inner">
-                <h1 id="home-title">Paradise<br />Nursery</h1>
+                <h1 id="home-title">Welcome to Paradise Nursery</h1>
                 <p>Find indoor plants for bright windows, leafy corners, and everything in between.</p>
                 <a className="button button-light" href="#/plants">
                   Get Started
